@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CellStart - ChronoNad+</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #0057a6;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Arial Black', sans-serif;
+            color: #002f5c;
+            font-weight: bold;
+        }
+
+        .marketing-header {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            padding: 15px 0;
+            background-color: #f8f8f8;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            max-width: 100px;
+            height: 50px;
+            border-radius: 100px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            background-color: #0057a6;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 1.2em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: #002f5c;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #0057a6;
+        }
+
+        #hero {
+            background-color: #002f5c;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 1px solid #003f7f;
+        }
+
+        #hero h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        #hero p {
+            font-size: 1.3em;
+            margin: 15px 0;
+        }
+
+        .cta {
+            display: inline-block;
+            background-color: #0057a6;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .cta:hover {
+            background-color: #003f7f;
+        }
+
+        section {
+            padding: 30px 20px;
+        }
+
+        #benefits {
+            background-color: #f0f8ff;
+            border-bottom: 1px solid #d0e0f0;
+        }
+
+        #benefits h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .benefits-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .benefits-content img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: auto;
+            flex: 1;
+        }
+
+        #benefits ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 2;
+        }
+
+        #benefits li {
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        #benefits li:hover {
+            transform: translateY(-3px);
+        }
+
+        #features {
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        #features .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        #features .feature {
+            flex: 1 1 300px;
+            margin: 15px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        #features .feature:hover {
+            transform: translateY(-3px);
+        }
+
+        #science {
+            background-color: #e6f2ff;
+            border-bottom: 1px solid #c0d0e0;
+        }
+
+        #science .science-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        #science .infographic {
+            flex: 1 1 400px;
+            margin: 15px 0;
+        }
+
+        #science .animation {
+            flex: 1 1 400px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .cell {
+            width: 50px;
+            height: 50px;
+            background-color: #0057a6;
+            border-radius: 50%;
+            position: relative;
+            animation: pulse 2s infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        .repair-line {
+            width: 0;
+            height: 4px;
+            background-color: #002f5c;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: grow 3s infinite;
+        }
+
+        @keyframes grow {
+            0% { width: 0; }
+            100% { width: 100px; }
+        }
+
+        #products {
+            background-color: #f8f8ff;
+            border-bottom: 1px solid #d0e0f0;
+        }
+
+        #products .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        #products .product {
+            flex: 1 1 300px;
+            margin: 15px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        #products .product:hover {
+            transform: translateY(-3px);
+        }
+
+        #products img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        #products .price {
+            color: #002f5c;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .cart-btn {
+            background-color: #0057a6;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #003f7f;
+        }
+
+        #imagery {
+            background-color: #f8f8f8;
+        }
+
+        #imagery .style-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        #imagery .style {
+            flex: 1 1 300px;
+            margin: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        #imagery img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: #002f5c;
+            padding: 10px 0;
+            color: white;
+            text-align: center;
+            border-top: 2px solid #0057a6;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 120px;
+            padding: 5px 10px;
+            border-right: 1px solid #f0f8ff;
+        }
+
+        .footer-section:last-child {
+            border-right: none;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #f0f8ff;
+        }
+
+        .footer-section a {
+            color: #f0f8ff;
+            text-decoration: none;
+            margin: 0 5px;
+            font-size: 0.85em;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #0057a6;
+        }
+
+        .copyright {
+            font-size: 0.75em;
+            margin-top: 5px;
+            width: 100%;
+            border-top: 1px solid #f0f8ff;
+            padding-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 0;
+            }
+
+            header .container {
+                flex-direction: column;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            #hero {
+                padding: 50px 20px;
+            }
+
+            #hero h1 {
+                font-size: 2em;
+            }
+
+            #hero p {
+                font-size: 1.1em;
+            }
+
+            .benefits-content,
+            #features .feature-grid,
+            #products .product-grid,
+            #imagery .style-grid,
+            #science .science-content {
+                flex-direction: column;
+            }
+
+            #products .product,
+            #imagery .style {
+                margin: 10px 0;
+            }
+
+            footer .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-section {
+                min-width: 100%;
+                border-right: none;
+                padding: 5px 0;
+            }
+
+            .copyright {
+                border-top: none;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="/assets/logo.png" alt="CellStart Logo">
+                <span class="logo-text">CellStart</span>
+            </div>
+            <nav>
+                <a href="#hero">Home</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#features">Features</a>
+                <a href="#science">Science</a>
+                <a href="#products">Products</a>
+                <a href="#imagery">Imagery</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <h1 style="color: white; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+    <span>Discover</span>
+    <strong>ChronoNad+</strong>
+    <span>by</span>
+    <img src="/assets/logo.png" alt="CellStart Logo" style="height: 30px; vertical-align: middle; border-radius: 10px;">
+    <span style="font-weight: bold;">CellStart</span>
+            </h1>
+
+            <p class="marketing-header">Unlock the power of cellular rejuvenation with our groundbreaking NAD+ booster, designed to enhance energy, support longevity, and promote overall wellness.</p>
+            <a href="#products" class="cta">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <h2>Benefits of ChronoNad+</h2>
+            <div class="benefits-content">
+                <img src="/assets/product.png" alt="ChronoNad+ product image">
+                <ul>
+                    <li>
+                        <h3>Boost Energy Levels</h3>
+                        <p>Experience sustained vitality with optimized energy production.</p>
+                        <p><small>Source: NAD+ energy studies.</small></p>
+                    </li>
+                    <li>
+                        <h3>Support Healthy Aging</h3>
+                        <p>Enhance cellular repair for youthful vitality.</p>
+                        <p><small>Source: NAD+ aging research.</small></p>
+                    </li>
+                    <li>
+                        <h3>Improve Cognitive Function</h3>
+                        <p>Sharpen your mind with targeted NAD+ support.</p>
+                        <p><small>Source: NAD+ cognitive benefits.</small></p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>Pure Ingredients</h3>
+                    <p>High-quality, natural compounds for efficacy.</p>
+                </div>
+                <div class="feature">
+                    <h3>Scientifically Backed</h3>
+                    <p>Based on the latest cellular biology research.</p>
+                </div>
+                <div class="feature">
+                    <h3>Easy to Use</h3>
+                    <p>Convenient daily capsules for your routine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Section -->
+   <section id="science" style="padding: 60px 20px; background-color: #f9f9f9;">
+  <div class="container" style="
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  ">
+
+    <!-- Heading + Paragraph -->
+    <div style="flex: 0 0 200px;">
+      <h2 style="margin-top: 0; font-size: 1.4em;">Why Is NAD+ Your Cellular Fuel?</h2>
+      <p style="font-size: 1em;">Understanding NAD+ and Resveratrol</p>
+    </div>
+
+    <!-- List -->
+    <div style="flex: 0 0 250px;">
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        <li><strong>Energy Production:</strong> NAD+ drives cellular energy.</li>
+        <li><strong>DNA Repair:</strong> Powers body repair mechanisms.</li>
+        <li><strong>Cellular Defense:</strong> Activates stress defenses.</li>
+      </ul>
+    </div>
+
+    <!-- Infographic -->
+    <div style="flex: 0 0 300px;">
+      <h3 style="margin-top: 0;">NAD+ Declines Up to 65% (30–70 Years)</h3>
+      <svg width="100%" height="150" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="150" fill="#e6f2ff" />
+        <line x1="50" y1="120" x2="350" y2="120" stroke="#0057a6" stroke-width="2" />
+        <line x1="50" y1="120" x2="50" y2="20" stroke="#0057a6" stroke-width="2" />
+        <text x="40" y="130" font-size="10" text-anchor="end">0%</text>
+        <text x="40" y="30" font-size="10" text-anchor="end">100%</text>
+        <text x="50" y="140" font-size="10">Age 30</text>
+        <text x="350" y="140" font-size="10">Age 70</text>
+        <path d="M50,120 Q150,90 250,60 Q350,30 350,30" stroke="#002f5c" stroke-width="2" fill="none" />
+      </svg>
+      <p style="font-size: 0.8em; color: #555;"><small>NAD+ levels drop with age. Source: M. Schultz et al., 2021.</small></p>
+    </div>
+
+    <!-- Animation + CTA -->
+    <div style="flex: 0 0 200px; text-align: center;">
+      <h3>Cellular Action</h3>
+      <div style="
+        width: 100px;
+        height: 100px;
+        border: 2px solid #0057a6;
+        border-radius: 50%;
+        margin: 0 auto 10px;
+        position: relative;
+      ">
+        <div style="
+          position: absolute;
+          width: 60%;
+          height: 2px;
+          background-color: #0057a6;
+          top: 50%;
+          left: 20%;
+        "></div>
+      </div>
+      <p style="margin: 10px 0;">Revitalizes cells with energy and repair.</p>
+      <a href="#hero" class="cta" style="
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #0057a6;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+      ">Fuel My Cells</a>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 style="text-align:center">Our Products</h2>
+            <div class="product-grid">
+                <div class="product">
+                    <img src="/assets/product2.jpg" alt="ChronoNad+ 30-Day Supply">
+                     <h3>ChronoNad+ 30-Day Supply</h3>
+                    <p class="price">$49.99</p>
+                    <button class="cart-btn" onclick="addToCart('ChronoNad+ 30-Day', 49.99)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="/assets/product3.jpg" alt="ChronoNad+ 60-Day Supply">
+                    <h3>ChronoNad+ 60-Day Supply</h3>
+                    <p class="price">$89.99</p>
+                    <button class="cart-btn" onclick="addToCart('ChronoNad+ 60-Day', 89.99)">Add to Cart</button>
+                </div>
+                <div class="product">
+                    <img src="/assets/product1.jpg" alt="CChronoNad+ Bundle (90-Day)">
+                    <h3>ChronoNad+ Bundle (90-Day)</h3>
+                    <p class="price">$129.99</p>
+                    <button class="cart-btn" onclick="addToCart('ChronoNad+ Bundle', 129.99)">Add to Cart</button>
+                </div>
+            </div >
+            <!-- View Cart Button - centered and clean -->
+                <div style="display: flex; justify-content: center; margin-top: 30px;">
+                    <button class="cta" onclick="showCart()">View Cart</button>
+                </div>
+        </div>
+    </section>
+
+    <!-- Imagery Section -->
+    <section id="imagery">
+        <div class="container">
+            <h2 style="text-align: center;">We Work On</h2>
+            <p style="text-align: center;" class="marketing-header">"Redefining Health, Restoring Vitality"A bold, rejuvenating promise.</p>
+            <div class="style-grid">
+                <div class="style">
+                    <img src="/assets/luxury.jpg" alt="Luxury">
+                    <h3>Luxury/Premium</h3>
+                    <p>High-end visuals for quality and sophistication.</p>
+                </div>
+                <div class="style">
+                    <img src="/assets/bold.jpg" alt="Bold">
+                    <h3>Bold, Playful Wellness</h3>
+                    <p>Energetic imagery with a wellness attitude.</p>
+                </div>
+                <div class="style">
+                    <img src="assets/authentic.jpg" alt="">
+                    <h3>Authentic & Inclusive</h3>
+                    <p>Relatable visuals for trust and diversity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><a href="mailto:support@cellstart.com">Email:support@cellstart.com</a></p>
+                <p><a href="tel:+18005551234">Phone:18005551234</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="#hero">Home</a>
+                <a href="#products">Products</a>
+            </div>
+            <div class="footer-section copyright">
+                &copy; <span id="year"></span> CellStart. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Cart Functionality -->
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            cartCount++;
+            alert(`${productName} added to cart! Total items: ${cartCount}`);
+        }
+
+        function showCart() {
+            if (cart.length > 0) {
+                let total = cart.reduce((sum, item) => sum + item.price, 0);
+                alert(`Cart Items:\n${cart.map(item => `${item.name} - $${item.price}`).join('\n')}\nTotal: $${total.toFixed(2)}`);
+            } else {
+                alert('Cart is empty!');
+            }
+        }
+
+        // Dynamic year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
